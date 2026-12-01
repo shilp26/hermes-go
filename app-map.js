@@ -715,6 +715,9 @@ const FEATURE_ICONS = {
   'Model list refresh': LUCIDE.refreshCw,
   'Model change waits for the turn': LUCIDE.clock,
   'Key saved or verified': LUCIDE.shieldCheck,
+
+  // ── v2.3.2 additions ──
+  'Allow a folder or website': LUCIDE.shieldCheck,
 };
 const DEFAULT_FEATURE_ICON = LUCIDE.dot;
 
@@ -896,6 +899,7 @@ const HUB_MAP = [
           { name: 'Prompt stack', desc: 'Collapsible stack of pending prompts with status pills and strict session scoping', where: 'Chat · prompt stack' },
           { name: 'Long option lists', desc: 'Options wrap and scroll while Other and Confirm stay reachable', where: 'Chat · prompt card' },
           { name: 'Unlock vault or save a login', desc: 'Master password, save a site login, or enter a one-time code — secrets stay on the host', where: 'Chat · prompt card' },
+          { name: 'Allow a folder or website', desc: 'Sandbox asks before Hermes reaches a folder (read-only or read-write) or a website — Deny, Allow, or Always allow across chats', where: 'Chat · above composer' },
         ],
       },
       {
