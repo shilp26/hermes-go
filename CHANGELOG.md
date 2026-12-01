@@ -6,6 +6,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [2.3.2] — 2026-11-27
+
+New build on Google Play — update through the Play Store.
+
+### Added
+
+#### 🛡️ Sandbox folder and website prompts
+- **Allow a folder or website** — when a sandbox asks before Hermes reaches a folder or a website, the card shows the path (read-only or read and write) or the site, with Deny or Allow and any warning on the card.
+- **Always allow across chats** — Always allow this folder, or this website, applies in every chat until the sandbox is turned off, and can be removed later on the computer; unknown or empty asks are refused.
+
+### Changed
+
+#### 💬 Scoped drafts, plugin cards, and What changed
+- **Staged attachments stay with their chat** — photos and files staged in the composer no longer carry over when you open another chat, and editing a message uses that message’s attachments while Cancel or Send restores what you had staged.
+- **Plugin cards and session titles** — a plugin can post a card in the chat and show its text without its internal line becoming the chat’s name in the session list.
+- **What changed and background counts** — What changed starts from the first file change in the folder (including other chats, your edits, scheduled jobs, and snapshotted destructive terminal commands), and Hide lasts until a new file name appears; the background-agent card counts only agents in this chat, while Session details call the server-wide count background runs on this server.
+- **Composer status and slash commands** — while the server is compressing another chat, the composer says it is waiting; retired slash commands leave the `/` list, and `/goal`, `/loop`, and `/heartbeat` show clearer descriptions.
+
+### Fixed
+
+#### 🔔 Notifications and background connection
+- **Restores notifications and background keep-alive** — turns off the code optimization that broke notifications and the background connection on the 2.3.1 store build.
+- **Broken-build warning strip** — a phone still on the affected 2.3.1 store build shows an Update strip on Home and in Notifications settings with Open Play Store until updated.
+
 ## [2.3.1] — 2026-11-23
 
 New build on Google Play — update through the Play Store.
