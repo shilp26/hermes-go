@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [2.3.3] — 2026-12-05
+
+New build on Google Play — update through the Play Store.
+
+### Changed
+
+#### ✉️ Quieter sends
+- **A failed message waits for you** — it is never sent again on its own; a send that never left the phone is retried for 10 minutes, then stays until you tap Retry, and when the gateway may already have it the note says to check the chat first.
+- **A chat open somewhere else says so** — if the same chat is already open in Hermes Desktop, another Hermes Go session, or the Hermes terminal, the message names where it is open and is not sent.
+- **Clear failures** — a stored chat the host can only show says the message was not sent and to start a new chat, and a full session limit, a storage problem, or a failed reservation each say what happened.
+
+#### 🖥️ A host on Hermes 1.0
+- **The app tells you what still works** — on a host running chats through the new gateway it says this version cannot fully use it yet, names the setting to change, and says when that gateway is down and it is retrying.
+- **SSH and updates adapt** — the SSH form asks for the address instead of looking the server up on that host, and a host update now waits for chats that are still running, shows how many and how long it may wait, and offers Cancel update.
+- **Server and catalog limits** — a server added by a plugin can be turned on or off and signed in from the app while Edit and remove stay in Plugins, the reviewed-server catalog appears only on hosts that still ship one, and sign-in says when it cannot list tools instead of showing zero.
+
+#### 📋 Sessions, usage, and tasks
+- **A tidier session list** — capsule helper chats stay hidden even when the host relabels them, scheduled chats can be hidden with a count and a Show button, and context usage still loads when the live and stored chat ids match.
+- **Command Code usage** — five-hour and weekly limits, cycle credits left, top-up and free credits, while pay-as-you-go says there is no plan to meter; a personal account works without an organization.
+- **Money and timing** — a turn that fails for credits offers Manage billing on the error card, a scheduled task shows when it wakes next, and a job that cannot start because the gateway is down says to try again in a moment.
+- **Backup notices** — backup and import stay off when the host manages its config remotely, and the screen says so, while a tool card can say the command ran on your computer.
+
 ## [2.3.2] — 2026-11-27
 
 New build on Google Play — update through the Play Store.
