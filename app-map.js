@@ -46,6 +46,7 @@ const LUCIDE = {
   keyRound: `<path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>`,
   heartPulse: `<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.6 0-3 .5-4.5 2-1.5-1.5-3-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>`,
   barChart3: `<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>`,
+  gauge: `<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>`,
   activity: `<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>`,
   scrollText: `<path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>`,
 
@@ -718,6 +719,17 @@ const FEATURE_ICONS = {
 
   // ── v2.3.2 additions ──
   'Allow a folder or website': LUCIDE.shieldCheck,
+
+  // ── v2.3.3 additions ──
+  'Failed message waits for Retry': LUCIDE.rotateCcw,
+  'Still open somewhere else': LUCIDE.monitor,
+  'Session limit and storage errors': LUCIDE.alertCircle,
+  'Manage billing from a failed turn': LUCIDE.receipt,
+  'Hide scheduled chats': LUCIDE.clock,
+  'Capsule helpers stay out of the list': LUCIDE.layers,
+  'Command Code limits': LUCIDE.gauge,
+  'When a task wakes': LUCIDE.clock,
+  'Host update waits for running chats': LUCIDE.download,
 };
 const DEFAULT_FEATURE_ICON = LUCIDE.dot;
 
@@ -914,6 +926,9 @@ const HUB_MAP = [
           { name: 'Loop wakeups', desc: 'Quiet wakeup markers keep recurring work out of chat bubbles', where: 'Chat · thread' },
           { name: 'Goal status', desc: 'Pause, resume, or clear a standing /goal on this chat', where: 'Composer · goal card' },
           { name: 'Heartbeat status', desc: 'Pause, resume, or clear a /heartbeat on this chat', where: 'Composer · heartbeat card' },
+          { name: 'Failed message waits for Retry', desc: 'A failed message is never sent again by itself \u2014 it stays until you tap Retry, and a send that never left the phone stops retrying after 10 minutes', where: 'Chat · message bubble' },
+          { name: 'Still open somewhere else', desc: 'If the chat is already open in Hermes Desktop, another Hermes Go session, or the terminal, the message names where and is not sent', where: 'Chat · message bubble' },
+          { name: 'Session limit and storage errors', desc: 'A full session limit, a storage problem, or a failed reservation each say what actually happened', where: 'Chat · composer' },
         ],
       },
       {
@@ -1063,6 +1078,8 @@ const HUB_MAP = [
           { name: 'Star', desc: 'Server-side pin — visible across devices', where: 'Session · row' },
           { name: 'Live badges', desc: 'Active sessions marked with a pulse', where: 'Session · row' },
           { name: 'Corrupt-store banner', desc: 'A clear notice on Sessions if the local cache is damaged; still-running chats survive a failed bulk delete', where: 'Sessions · list' },
+          { name: 'Hide scheduled chats', desc: 'Scheduled chats can stay hidden; the list shows how many are tucked away and Show brings them back', where: 'Sessions · list' },
+          { name: 'Capsule helpers stay out of the list', desc: 'Capsule helper chats never appear in the session list, even when the host relabels them', where: 'Sessions · list' },
         ],
       },
       {
@@ -1124,6 +1141,8 @@ const HUB_MAP = [
           { name: 'Local models', desc: 'Download a model onto the Hermes host and use it for new chats', where: 'Brain · Models' },
           { name: 'Model list refresh', desc: 'The list refreshes once the saved copy is older than 10 seconds; a failed refresh keeps the list you have', where: 'Brain · Models' },
           { name: 'Model change waits for the turn', desc: 'A switch made while a reply is still streaming stays pending until the turn ends, so it is not lost', where: 'Chat · model picker' },
+          { name: 'Command Code limits', desc: 'Five-hour and weekly limits, cycle credits left, top-up and free credits \u2014 pay-as-you-go says there is no plan to meter', where: 'Brain · Models' },
+          { name: 'Manage billing from a failed turn', desc: 'A turn that fails for credits offers Manage billing right on the error card', where: 'Chat · error bubble' },
         ],
       },
       {
@@ -1204,6 +1223,7 @@ const HUB_MAP = [
           { name: 'Trigger history', desc: 'See each job\u2019s past runs and outcomes in one place', where: 'Work · Cron · job' },
           { name: 'Manual dispatch', desc: 'Fire a scheduled job on demand with confirmation', where: 'Work · Cron · job' },
           { name: 'Capsule fetchers', desc: 'Fetchers made for your capsules sit in their own group — open the capsule from a fetcher, or delete one to stop it', where: 'Work · Cron · Capsule fetchers' },
+          { name: 'When a task wakes', desc: 'A scheduled task shows when it will wake next', where: 'Work · Cron' },
         ],
       },
       {
@@ -1324,6 +1344,7 @@ const HUB_MAP = [
           { name: 'Merge gateways', desc: 'Combine gateways when the host shares a gateway with other profiles', where: 'System · Ops → Gateway' },
           { name: 'Skill curator', desc: 'Pause, resume, or run the host\u2019s skill curator now', where: 'System · Ops → Advanced' },
           { name: 'Shell hooks', desc: 'Add or delete host commands that run on events', where: 'System · Ops → Advanced' },
+          { name: 'Host update waits for running chats', desc: 'An update waits for running chats, shows how many and how long it may wait, and lets you cancel without changing anything', where: 'System · Ops → Update' },
         ],
       },
       {
