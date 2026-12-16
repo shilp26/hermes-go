@@ -6,6 +6,36 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [2.3.4] — 2026-12-16
+
+New build on Google Play — update through the Play Store.
+
+### Added
+
+#### 🎬 Audio and video clips in chat
+- **Send a clip the model can hear or watch** — attach audio or video in a chat up to 50 MB, while group rooms stay at 25 MB; an older host saves the clip as a file and refuses anything over 25 MB, and an over-limit file is refused by name.
+- **Sent clips show as file chips**, and the same file is never listed twice.
+
+#### 🧰 Tool-server consent cards
+- **A chat card asks before a tool server changes** — before a tool server is added, updated, turned on or off, or removed, the card shows the server, what it runs, and its tools.
+- **Act on the card** — fill anything it needs, then Add, Update, Turn on, Turn off, Remove, or Allow, or tap Skip to leave it unchanged, with Open sign-in when the server needs a login; cards this version cannot show are skipped so the turn does not wait out the deadline.
+
+#### 📖 Kanban reader and run detail
+- **Read anything full screen** — open a description, latest summary, result, comment, linked task, or last failure full screen with Copy; very long text stays plain so the phone stays smooth, and the description box grows as you type up to about half the screen.
+- **Run details and the worker log** — tap a run for its state, profile, start, end, duration, summary, error, details, and activity; a live run stays live, a reclaimed run is not marked failed for carrying an error note, and the worker log follows new lines and shows the last 80 KB of a long file.
+
+### Changed
+
+#### 💳 Free-trial stops, goals, and schedules
+- **A free-trial stop says why** — sign in to keep chatting, the allowance is used up, the free tier is busy, the model needs sign-in, the free model cannot be reached, or it is having trouble; Sign in is the main button and Retry only appears when sending again can help.
+- **A goal out of turns offers Continue** — Continue runs for that many more turns, and a goal waiting on you says so.
+- **Not delivered** — a scheduled run that finished but was not delivered now says so on the job and on a bot’s routines, and newer hosts still show a status instead of a blank row.
+
+#### 🧩 Plugins, profiles, and the host
+- **A plugin install lists what it asks for** — the review shows what the plugin requests and the install grants only that; a command-line login installed but not signed in says so.
+- **Profiles and keys** — a profile delete that did not finish stays on the profiles page with the host’s message, quick commands run in the profile you are viewing, and the model list refreshes after a key or sign-in change.
+- **Host edge cases** — a host updated by its launcher says the install is managed, a short notice leaves after the time the host names, a full disk is recognised from the host, and a capsule retries when the host’s storage is busy.
+
 ## [2.3.3] — 2026-12-05
 
 New build on Google Play — update through the Play Store.
