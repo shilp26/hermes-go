@@ -730,6 +730,19 @@ const FEATURE_ICONS = {
   'Command Code limits': LUCIDE.gauge,
   'When a task wakes': LUCIDE.clock,
   'Host update waits for running chats': LUCIDE.download,
+
+  // ── v2.3.4 additions ──
+  'Attach audio or video': LUCIDE.film,
+  'Connect a tool server': LUCIDE.plug,
+  'Free-trial failed turn': LUCIDE.alertCircle,
+  'Continue a goal': LUCIDE.play,
+  'Read a task full screen': LUCIDE.maximize,
+  'Run details and worker log': LUCIDE.scrollText,
+  'Not delivered': LUCIDE.alertCircle,
+  'Plugin install access list': LUCIDE.shieldCheck,
+  'Capsule retries when storage is busy': LUCIDE.refreshCw,
+  'Quick commands follow your profile': LUCIDE.terminal,
+  'Managed host install': LUCIDE.shieldCheck,
 };
 const DEFAULT_FEATURE_ICON = LUCIDE.dot;
 
@@ -822,6 +835,7 @@ const HUB_MAP = [
           { name: 'Checks slow down', desc: 'After three checks with no change, brain checks and research wait twice as long, up to four times the normal gap', where: 'Home · Refresh settings' },
           { name: 'Dashboard and Capsules', desc: 'Two views on Home: Dashboard for status, alerts, and recent chats, and Capsules for live cards', where: 'Home · top' },
           { name: 'Pause auto-refresh', desc: 'Stops scheduled checks for every capsule while Refresh now still runs', where: 'Home · Capsules' },
+          { name: 'Capsule retries when storage is busy', desc: 'When the host\u2019s storage is busy, a capsule checks again instead of failing the refresh', where: 'Home · Capsules' },
         ],
       },
       {
@@ -912,6 +926,7 @@ const HUB_MAP = [
           { name: 'Long option lists', desc: 'Options wrap and scroll while Other and Confirm stay reachable', where: 'Chat · prompt card' },
           { name: 'Unlock vault or save a login', desc: 'Master password, save a site login, or enter a one-time code — secrets stay on the host', where: 'Chat · prompt card' },
           { name: 'Allow a folder or website', desc: 'Sandbox asks before Hermes reaches a folder (read-only or read-write) or a website — Deny, Allow, or Always allow across chats', where: 'Chat · above composer' },
+          { name: 'Connect a tool server', desc: 'A chat card asks before a tool server is added, updated, turned on or off, or removed \u2014 shows the server, what it runs, and its tools, then Add, Update, Turn on, Turn off, Remove, or Allow', where: 'Chat · above composer' },
         ],
       },
       {
@@ -929,6 +944,8 @@ const HUB_MAP = [
           { name: 'Failed message waits for Retry', desc: 'A failed message is never sent again by itself \u2014 it stays until you tap Retry, and a send that never left the phone stops retrying after 10 minutes', where: 'Chat · message bubble' },
           { name: 'Still open somewhere else', desc: 'If the chat is already open in Hermes Desktop, another Hermes Go session, or the terminal, the message names where and is not sent', where: 'Chat · message bubble' },
           { name: 'Session limit and storage errors', desc: 'A full session limit, a storage problem, or a failed reservation each say what actually happened', where: 'Chat · composer' },
+          { name: 'Free-trial failed turn', desc: 'A free-trial stop says why \u2014 sign in, allowance used up, busy tier, sign-in needed, model unreachable, or trouble \u2014 with Sign in as the main button and Retry only when it helps', where: 'Chat · error bubble' },
+          { name: 'Continue a goal', desc: 'A goal that ran out of turns offers Continue for that many more turns', where: 'Composer · goal card' },
         ],
       },
       {
@@ -1001,6 +1018,7 @@ const HUB_MAP = [
           { name: 'Open, compare, or undo a changed file', desc: 'Preview a listed file, inspect exact changes, or jump to Checkpoints to undo', where: 'Chat · What changed sheet' },
           { name: 'Terminal in this folder', desc: 'Opens an SSH terminal already in the chat\u2019s folder; a number on the button means one is open there and reopens it', where: 'Chat · workspace menu' },
           { name: 'Undo restored files too', desc: 'After a restore, undo edits made by terminal commands or by you — or keep them; the chat is not rewound twice', where: 'Chat · after restoring a checkpoint' },
+          { name: 'Attach audio or video', desc: 'Send a clip so the model can hear or watch it \u2014 up to 50 MB in a chat, 25 MB in a group room; an older host saves it as a file and refuses anything over 25 MB', where: 'Composer · + menu' },
         ],
       },
     ],
@@ -1199,6 +1217,7 @@ const HUB_MAP = [
           { name: 'Plugin health', desc: 'See running state, connections, and Needs attention fixes (closed app, missing key, sign-in)', where: 'Brain · Plugins' },
           { name: 'Plugin settings', desc: 'Edit plugin options and keys from its page; keys save into Keys and stay hidden', where: 'Brain · Plugins' },
           { name: 'Update all plugins', desc: 'Update every plugin at once or via gateway; anything wanting more access asks first', where: 'Brain · Plugins' },
+          { name: 'Plugin install access list', desc: 'Before a plugin installs, the review lists what it asks for and the install grants only that', where: 'Brain · Plugins' },
         ],
       },
     ],
@@ -1224,6 +1243,7 @@ const HUB_MAP = [
           { name: 'Manual dispatch', desc: 'Fire a scheduled job on demand with confirmation', where: 'Work · Cron · job' },
           { name: 'Capsule fetchers', desc: 'Fetchers made for your capsules sit in their own group — open the capsule from a fetcher, or delete one to stop it', where: 'Work · Cron · Capsule fetchers' },
           { name: 'When a task wakes', desc: 'A scheduled task shows when it will wake next', where: 'Work · Cron' },
+          { name: 'Not delivered', desc: 'A scheduled run that finished but was not delivered says Not delivered on the job and on a bot\u2019s routines; tap a run to open its chat', where: 'Work · Cron job' },
         ],
       },
       {
@@ -1234,6 +1254,8 @@ const HUB_MAP = [
           { name: 'Filter with the tiles', desc: 'Tap Running, Needs you, Ready, or Done to filter tasks', where: 'Work · Kanban' },
           { name: 'Task page', desc: 'Status, next step in one tap, comments, runs, and details', where: 'Work · Kanban' },
           { name: 'Completion note', desc: 'Marking a task done from Ready, Running, or Blocked asks for a note and saves it as the result', where: 'Work · Kanban · task' },
+          { name: 'Read a task full screen', desc: 'Open a description, summary, result, comment, linked task, or failure full screen with Copy; very long text stays plain so the phone stays smooth', where: 'Work · Kanban · task' },
+          { name: 'Run details and worker log', desc: 'Tap a run for its state, profile, timing, summary, error and details; the worker log follows new lines and shows the last 80 KB of a long file', where: 'Work · Kanban · run' },
         ],
       },
       {
@@ -1345,6 +1367,7 @@ const HUB_MAP = [
           { name: 'Skill curator', desc: 'Pause, resume, or run the host\u2019s skill curator now', where: 'System · Ops → Advanced' },
           { name: 'Shell hooks', desc: 'Add or delete host commands that run on events', where: 'System · Ops → Advanced' },
           { name: 'Host update waits for running chats', desc: 'An update waits for running chats, shows how many and how long it may wait, and lets you cancel without changing anything', where: 'System · Ops → Update' },
+          { name: 'Managed host install', desc: 'A host updated by its launcher says the install is managed, and a full disk is recognised from the host', where: 'System · Ops → Update' },
         ],
       },
       {
@@ -1380,6 +1403,7 @@ const HUB_MAP = [
           { name: 'Open terminals', desc: 'Every open terminal and the chat that opened it, plus commands still running; tabs switch between them', where: 'System · Terminal' },
           { name: 'Terminal count while it runs', desc: 'The dashboard and the Android notification show how many terminals are open and running — one tap opens that terminal', where: 'Home · and notification shade' },
           { name: 'Terminal: copy, paste and rename', desc: 'Hold the text to copy or paste, hold a tab to rename or close it, pinch the size, and Go to folder from the menu', where: 'System · Terminal' },
+          { name: 'Quick commands follow your profile', desc: 'Quick commands run in the profile you are currently viewing', where: 'System · Terminal' },
         ],
       },
     ],
