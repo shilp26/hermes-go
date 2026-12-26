@@ -565,7 +565,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
       <img src="assets/splash-icon.png" alt="Hermes Go Icon">
       <span>Hermes Go</span>
     </a>
-    <span class="header-badge">v2.3.4</span>
+    <span class="header-badge">v2.3.5</span>
     <div class="header-spacer"></div>
     <nav class="header-nav" aria-label="Main Navigation">
       <a href="hermes-go.html" class="header-link">Home</a>
@@ -731,9 +731,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
           <div class="icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
-          <h3>Signed OTA</h3>
+          <h3>Version-Matched OTA</h3>
         </div>
-        <p>Runtime-locked bundle validation.</p>
+        <p>Updates only load on the app version they were made for.</p>
       </div>
       <div class="guarantee-card">
         <div class="guarantee-card-top">
@@ -911,7 +911,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
               <div class="subtitle">How JavaScript updates work without compromising native security</div>
             </div>
           </div>
-          <span class="doc-card-badge badge-teal">Runtime-Locked</span>
+          <span class="doc-card-badge badge-teal">Version-Matched</span>
         </div>
         <div class="doc-card-body">
           <p>Hermes Go uses Expo's modern EAS Update mechanism to deliver rapid bug fixes and UI enhancements directly without requiring users to download a new build from Google Play for every patch.</p>
@@ -928,7 +928,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
           </ul>
 
           <div class="callout teal">
-            <b>Strict Runtime Version Guard:</b> Every OTA bundle is cryptographically tied to the exact native fingerprint of the distributed APK. If a bundle is signed for a different runtime fingerprint, the Android client immediately rejects it and continues running the local bundle. Any native change mandates a brand new Google Play release.
+            <b>Version Guard:</b> Every OTA bundle is made for one app version, such as 2.3.5. The app only loads a bundle whose version matches the one you installed from Google Play, and otherwise keeps running what it has. Any change to native code or permissions ships as a new Google Play release.
           </div>
         </div>
       </div>

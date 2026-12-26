@@ -743,6 +743,14 @@ const FEATURE_ICONS = {
   'Capsule retries when storage is busy': LUCIDE.refreshCw,
   'Quick commands follow your profile': LUCIDE.terminal,
   'Managed host install': LUCIDE.shieldCheck,
+
+  // ── v2.3.5 additions ──
+  'Reply with a quote': LUCIDE.messageSquareText,
+  'Suggested next message': LUCIDE.sparkle,
+  'Choose which jobs to schedule': LUCIDE.listChecks,
+  'Undo a scheduled job': LUCIDE.rotateCcw,
+  'Edit a goal': LUCIDE.pencil,
+  'Provider sign-in expired': LUCIDE.logIn,
 };
 const DEFAULT_FEATURE_ICON = LUCIDE.dot;
 
@@ -927,6 +935,8 @@ const HUB_MAP = [
           { name: 'Unlock vault or save a login', desc: 'Master password, save a site login, or enter a one-time code — secrets stay on the host', where: 'Chat · prompt card' },
           { name: 'Allow a folder or website', desc: 'Sandbox asks before Hermes reaches a folder (read-only or read-write) or a website — Deny, Allow, or Always allow across chats', where: 'Chat · above composer' },
           { name: 'Connect a tool server', desc: 'A chat card asks before a tool server is added, updated, turned on or off, or removed \u2014 shows the server, what it runs, and its tools, then Add, Update, Turn on, Turn off, Remove, or Allow', where: 'Chat · above composer' },
+          { name: 'Choose which jobs to schedule', desc: 'When Hermes suggests scheduled jobs, untick the ones you don\u2019t want \u2014 Allow saves only the ticked jobs', where: 'Chat · above composer' },
+          { name: 'Undo a scheduled job', desc: 'A job Hermes saved without asking has Undo, which removes it; one it only suggested says it is not saved yet', where: 'Chat · Activity sheet' },
         ],
       },
       {
@@ -946,6 +956,8 @@ const HUB_MAP = [
           { name: 'Session limit and storage errors', desc: 'A full session limit, a storage problem, or a failed reservation each say what actually happened', where: 'Chat · composer' },
           { name: 'Free-trial failed turn', desc: 'A free-trial stop says why \u2014 sign in, allowance used up, busy tier, sign-in needed, model unreachable, or trouble \u2014 with Sign in as the main button and Retry only when it helps', where: 'Chat · error bubble' },
           { name: 'Continue a goal', desc: 'A goal that ran out of turns offers Continue for that many more turns', where: 'Composer · goal card' },
+          { name: 'Edit a goal', desc: 'Change a goal\u2019s text while it keeps running', where: 'Composer · goal card' },
+          { name: 'Provider sign-in expired', desc: 'A notice offers Sign in and Refresh when a provider sign-in runs out', where: 'Chat · above message box' },
         ],
       },
       {
@@ -1019,6 +1031,8 @@ const HUB_MAP = [
           { name: 'Terminal in this folder', desc: 'Opens an SSH terminal already in the chat\u2019s folder; a number on the button means one is open there and reopens it', where: 'Chat · workspace menu' },
           { name: 'Undo restored files too', desc: 'After a restore, undo edits made by terminal commands or by you — or keep them; the chat is not rewound twice', where: 'Chat · after restoring a checkpoint' },
           { name: 'Attach audio or video', desc: 'Send a clip so the model can hear or watch it \u2014 up to 50 MB in a chat, 25 MB in a group room; an older host saves it as a file and refuses anything over 25 MB', where: 'Composer · + menu' },
+          { name: 'Reply with a quote', desc: 'Quote a message in your next one; tap the X on the quote to remove it', where: 'Chat · message actions' },
+          { name: 'Suggested next message', desc: 'After a reply ends, the empty message box can show a next message in grey; the small arrow puts it in the box and sends nothing', where: 'Chat · message box' },
         ],
       },
     ],

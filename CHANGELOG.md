@@ -6,6 +6,52 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [2.3.5] — 2026-12-26
+
+New build on Google Play — update through the Play Store.
+
+### Added
+
+#### 💬 Quoted replies and suggested messages
+- **Reply to one message** — tap the reply arrow under a message to quote it in your next one; the sent message shows the quote, and a tap jumps back to the original.
+- **Suggested next message** — after a reply ends, the empty message box can show a next message in grey; the small arrow puts it in the box and sends nothing, and typing hides it.
+
+#### ⏰ Scheduled jobs you choose
+- **Pick which jobs to keep** — when Hermes suggests scheduled jobs, untick the ones you don’t want and Allow saves only the rest.
+- **Undo a job** — a job Hermes saved without asking has Undo, and one it only suggested says it is not saved yet.
+
+#### 🎯 Goals and sign-ins
+- **Edit a goal while it runs** — the pencil on the goal card changes the text without stopping the run.
+- **An expired provider sign-in says so** — a notice above the message box offers Sign in and Refresh.
+
+### Changed
+
+#### 🛡️ Clearer approvals
+- **See what you are allowing** — when your host sends it, the card says who it sends to, which account it uses, where it runs, whether it can be undone, and why it asked.
+- **Always allow is spelled out** — it names the pattern that will stop asking and where to remove it, and it is offered only in the app, never on a notification or the lock screen.
+- **Safer notifications** — Approve appears only when the notification shows the whole command; otherwise it opens the chat.
+
+#### 🖥️ Group rooms, sessions, and models
+- **Group rooms work on Hermes 1.0 and newer** — a new member can start, a message is sent once, and Stop reaches a member that is still waiting.
+- **Sessions on Home match the Sessions page** — the card uses the same filter and sort, and says Filtered when one is on.
+- **Up to 10 pictures and clips in one message** — more than that is stopped before sending and your message is kept.
+- **Persistent reasoning effort** — models that offer it now show it, and chat and Home list only the levels the model supports.
+
+#### 🧩 Skills, plugins, and backup
+- **A revoked skill says why** — it shows the reason and cannot be turned on.
+- **Plugins say what is really running** — an update that did not load says the old version is still active or to restart Hermes.
+- **An unfinished restore says so** — trying again after a lost connection follows the restore already running instead of starting another.
+
+### Fixed
+
+#### ✋ Stop, edit, and retry
+- **Stop works right after you send** — it stops the message you just sent and no longer hits a newer one.
+- **Edits keep your words** — if an edit could not be sent, the new text stays with Retry, even after an app restart.
+
+#### 📄 Files and SOUL.md
+- **Newer text is not overwritten** — saving a file or a SOUL.md checks it first and asks if it changed since you opened it.
+- **Files open safely** — a SOUL.md that did not load can’t be edited, a file in another text encoding opens read-only, and a very large file no longer freezes the phone.
+
 ## [2.3.4] — 2026-12-16
 
 New build on Google Play — update through the Play Store.
